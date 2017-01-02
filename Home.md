@@ -47,7 +47,7 @@ ns:Caballo	rdf:type	owl:Class .
 
 <p>datos.ttl</p>
 
-<code>
+<pre>
 @prefix ns: <http://www.example.org/ns#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -59,13 +59,13 @@ ns:Don_Quijote	rdf:type	ns:Hombre .
 ns:Don_Quijote	ns:conoceA	ns:Sancho .
 ns:Rocinante	rdf:type	ns:Caballo .
 ns:Dulcinea	rdf:type	ns:Mujer .
-</code>
+</pre>
 
 <p>Vamos a definir el siguiente archivo de reglas de razonamiento reglas.rules</p>
 
 <p>reglas.rules</p>
 
-<code>
+<pre>
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
@@ -73,7 +73,7 @@ ns:Dulcinea	rdf:type	ns:Mujer .
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
 
 [reglaConoceA: (ns:conoceA rdf:type owl:SymmetricProperty) (?s ns:conoceA ?o) -> (?o ns:conoceA ?s)]
-</code>
+</pre>
 
 <p>El anterior archivo de reglas define una regla de razonamiento para la propiedad ns:conoceA que indica lo siguiente:
 
@@ -89,7 +89,7 @@ ns:Dulcinea	rdf:type	ns:Mujer .
   <li>Copiar los archivos de la ontología y el archivo de regas (modelo.ttl, datos.ttl, reglas.rules) a C:\apache-jena-fuseki-2.4.1\run\databases\</li>
   <li>Crear un archivo llamado "ElQuijote.ttl" en la ubicación C:\apache-jena-fuseki-2.4.1\run\configuration\ con la siguiente información:
       <p>ElQuijote.ttl</p>
-      <code>
+      <pre>
 @prefix :      <http://base/#> .
 @prefix tdb:   <http://jena.hpl.hp.com/2008/tdb#> .
 @prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -130,26 +130,26 @@ ns:Dulcinea	rdf:type	ns:Mujer .
         ] ; 
       ] ;
      .
-      </code>
+      </pre>
    </li>
    <li>Iniciar el servidor Apache Jena Fuseki y ejecutar la siguiente consulta SPARQL sobre el Dataset "ElQuijote":
-   <code>
+   <pre>
 PREFIX ns: <http://www.example.org/ns#>
 
 SELECT *
 WHERE {
   ?s ns:conoceA ?o .
 }
-   </code>
+   </pre>
    </li>
    <li>La consulta anterior da como resultado lo siguiente por la regla de inferencia en el archivo reglas.rules:
-   <code>
+   <pre>
 ns:Don_Quijote ns:conoceA   ns:Sancho      --> Esta relación está declarada en datos.ttl
 ns:Sancho      ns:conoceA   ns:Don_Quijote --> Esta relación es inferida por la regla indicada en reglas.rules
-   </code>
+   </pre>
    </li>
    <li>La siguente consulta debería retornar a todas las personas (Don_Quijote, Sancho y Dulcinea), sin embargo, no retorna nada:
-   <code>
+   <pre>
 PREFIX ns: <http://www.example.org/ns#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 
@@ -157,14 +157,14 @@ SELECT *
 WHERE {
   ?s rdf:type ns:Persona .
 }
-   </code>
+   </pre>
    <p>Para que la anterior consulta retorne alguna instancia, se requiere una de las siguientes dos opciones:</p>
      <ul>
        <li>Añadir las siguientes reglas al archivo reglas.rules:
-          <code>
+          <pre>
 [esPersona1: (?s rdf:type ns:Hombre) -> (?s rdf:type ns:Persona)]
 [esPersona2: (?s rdf:type ns:Mujer) -> (?s rdf:type ns:Persona)]
-          </code>
+          </pre>
        Las reglas anteriores indican que:
 
        <ul>
@@ -178,8 +178,8 @@ WHERE {
     Las siguientes líneas corresponden a una parte del archivo ElQuijote.ttl en donde se deshabilita el razonamiento por reglas de inferencia y se habiliza el razonador RDFS:
 
     <p>Parte del archivo ElQuijote.ttl</p>
-    <code>
-        #Lineas anteriores a la siguiente línea permanecen igual)
+    <pre>
+        #Lineas anteriores a la siguiente línea permanecen igual
 
         #Habilitamos el razonador RDFS
         ja:reasoner [ja:reasonerURL <http://jena.hpl.hp.com/2003/RDFSExptRuleReasoner>] ;
@@ -191,12 +191,12 @@ WHERE {
         #] ; 
        ] ;
       .
-    </code>
+    </pre>
     <p>Es conveniente indicar que aquí habilitamos el razonamiento RDFS (Entailment Regimes) y por esta razón, la última consulta SPARQL dará como resultado solo a:</p>
-<code>
+<pre>
  ns:Don_Quijote
  ns:Sancho 
-</code>
+</pre>
 <p>¿y qué sucede con ns:Dulcinea? ¿Por qué ns:Dulcinea no aparece como resultado de la consulta?</p>
 
 <p>Nótese como el archivo "datos.ttl" relaciona a ns:DonQuijote con ns:Sancho a través de la propiedad simétrica ns:ConoceA. Nótese también como ns:conoceA tiene como dominio y rango a la clase ns:Persona. Si no defininmos el dominio de la propiedad ns:conoceA, la consulta obtiene cero (0) elementos en su respuesta. 
@@ -206,17 +206,17 @@ Lo anterior parece deberse a una limitación de la semántica de OWL 2 basada en
 Sin embargo, si habilitamos el razonador OWL, el resultado de la consulta es otro. En esta oportunidad obtenemos como respuesta a ns:Don_Quijote, ns:Sancho y ns:Dulcinea. Es decir, se infiere lo que esperamos del modelo y de los datos. 
 <br><br>
 Con este mismo razonador OWL, la primera consulta nos da el mismo resultado que obtuvimos con la primera regla de inferencia. Es decir:
-<code>
+<pre>
 ns:Don_Quijote ns:conoceA ns:Sancho      --> Relación declarada en datos.ttl
 ns:Sancho      ns:conoceA ns:Don_Quijote --> Relación inferida por el razonador OWL
-</code>
+</pre>
 ¿Por qué el resultado anterior? Porque la propiedad ns:conoceA es simétrica y el razonador OWL infiere (sin necesidad de reglas explícitas) la segunda relación.
 <br><br>
 Para habilitar el razonador OWL, basta con cambiar el razonador RDFS actual por el siguiente, en el archivo ElQuijote.ttl:</p>
 <p>Extracto del archivo: DonQuijote.ttl</p>
-<code>
+<pre>
 ja:reasoner [ja:reasonerURL <http://jena.hpl.hp.com/2003/OWLFBRuleReasoner>] ;
-</code>
+</pre>
    </li>
 </ol>
 <p>Conclusiones</p>
