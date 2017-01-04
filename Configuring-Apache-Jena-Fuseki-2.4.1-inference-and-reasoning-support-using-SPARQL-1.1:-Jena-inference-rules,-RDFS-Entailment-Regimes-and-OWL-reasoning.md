@@ -71,11 +71,11 @@ ns:Horse        rdf:type        owl:Class .
 @prefix owl:  &lt;http://www.w3.org/2002/07/owl#&gt; .
 @prefix xsd:  &lt;http://www.w3.org/2001/XMLSchema#&gt; .
 
-ns:Sancho	rdf:type	ns:Man .
-ns:Don_Quijote	rdf:type	ns:Man .
-ns:Don_Quijote	ns:knows	ns:Sancho .
-ns:Rocinante	rdf:type	ns:Horse .
-ns:Dulcinea	rdf:type	ns:Woman .
+ns:Sancho       rdf:type    ns:Man .
+ns:Don_Quijote  rdf:type    ns:Man .
+ns:Don_Quijote  ns:knows    ns:Sancho .
+ns:Rocinante    rdf:type    ns:Horse .
+ns:Dulcinea     rdf:type    ns:Woman .
 </pre>
 
 <p>We will define some reasoner rules in the following file: myrules.rules</p>
@@ -89,7 +89,7 @@ ns:Dulcinea	rdf:type	ns:Woman .
 @prefix owl:  &lt;http://www.w3.org/2002/07/owl#&gt; .
 @prefix xsd:  &lt;http://www.w3.org/2001/XMLSchema#&gt; .
 
-[ruleKnows: (ns:knows rdf:type owl:SymmetricProperty) (?s ns:knows ?o) -> (?o ns:knows ?s)]
+[ruleKnows: (ns:knows rdf:type owl:SymmetricProperty) (?s ns:knows ?o) -&gt; (?o ns:knows ?s)]
 </pre>
 
 <p>The rules file above defines a reasoning rules for the property ns:knows that declares:</p>
@@ -132,21 +132,21 @@ ns:Dulcinea	rdf:type	ns:Woman .
         a ja:InfModel ;
 
         #Reference to model.ttl file
-        ja:content [ja:externalContent <file:///C:/apache-jena-fuseki-2.4.1/run/databases/model.ttl> ] ;
+        ja:content [ja:externalContent &lt;file:///C:/apache-jena-fuseki-2.4.1/run/databases/model.ttl&gt; ] ;
 
         #Reference to data.ttl file
-	ja:content [ja:externalContent <file:///C:/apache-jena-fuseki-2.4.1/run/databases/data.ttl> ] ;
+        ja:content [ja:externalContent &lt;file:///C:/apache-jena-fuseki-2.4.1/run/databases/data.ttl&gt; ] ;
 
         #Disable OWL based reasoner
-        #ja:reasoner [ja:reasonerURL <http://jena.hpl.hp.com/2003/OWLFBRuleReasoner>] ;
+        #ja:reasoner [ja:reasonerURL &lt;http://jena.hpl.hp.com/2003/OWLFBRuleReasoner&gt;] ;
 
         #Disable RDFS based reasoner
-        #ja:reasoner [ja:reasonerURL <http://jena.hpl.hp.com/2003/RDFSExptRuleReasoner>] ;
+        #ja:reasoner [ja:reasonerURL &lt;http://jena.hpl.hp.com/2003/RDFSExptRuleReasoner&gt;] ;
 
         #Enable Jena Rules based reasoner and we point the location of myrules.rules file
-	ja:reasoner [
-            ja:reasonerURL <http://jena.hpl.hp.com/2003/GenericRuleReasoner> ;
-            ja:rulesFrom <file:///C:/apache-jena-fuseki-2.4.1/run/databases/myrules.rules> ;			
+        ja:reasoner [
+            ja:reasonerURL &lt;http://jena.hpl.hp.com/2003/GenericRuleReasoner&gt; ;
+            ja:rulesFrom &lt;file:///C:/apache-jena-fuseki-2.4.1/run/databases/myrules.rules&gt; ;			
         ] ; 
       ] ;
      .
@@ -154,7 +154,7 @@ ns:Dulcinea	rdf:type	ns:Woman .
    </li>
    <li>Start Apache Jena Fuseki server and execute the following SPARQL querys on "ElQuijote" dataset:
    <pre>
-PREFIX ns: <http://www.example.org/ns#>
+PREFIX ns: &lt;http://www.example.org/ns#&gt;
 
 SELECT *
 WHERE {
@@ -164,14 +164,14 @@ WHERE {
    </li>
    <li>The following lines are the resultset of the query above. These lines are the result of the rules based reasoner given myrules.rules file:
    <pre>
-ns:Don_Quijote ns:knows   ns:Sancho      --> This relationship is declared in data.ttl
-ns:Sancho      ns:knows   ns:Don_Quijote --> This relationship was inferred given the rule in myrules.rules file
+ns:Don_Quijote ns:knows   ns:Sancho      --&gt; This relationship is declared in data.ttl
+ns:Sancho      ns:knows   ns:Don_Quijote --&gt; This relationship was inferred given the rule in myrules.rules file
    </pre>
    </li>
    <li>The following query should return all persons defined in data.ttl (Don_Quijote, Sancho and Dulcinea), however, returns nothing:
    <pre>
-PREFIX ns: <http://www.example.org/ns#>
-PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX ns: &lt;http://www.example.org/ns#&gt;
+PREFIX rdf: &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;
 
 SELECT *
 WHERE {
@@ -182,8 +182,8 @@ WHERE {
      <ul>
        <li>Add the lines below to myrules.rules file:
           <pre>
-[isPerson1: (?s rdf:type ns:Man) -> (?s rdf:type ns:Person)]
-[isPerson2: (?s rdf:type ns:Woman) -> (?s rdf:type ns:Person)]
+[isPerson1: (?s rdf:type ns:Man) -&gt; (?s rdf:type ns:Person)]
+[isPerson2: (?s rdf:type ns:Woman) -&gt; (?s rdf:type ns:Person)]
           </pre>
        Previuos rules indicates: IF a subject (?s) is ns:Man or ns:Woman, THEN that subject (?s) is a ns:Person.
        </li>
@@ -197,13 +197,13 @@ WHERE {
     <pre>
         #Lines before the next ones remains untouchable:
 
-        #Enable RDFS based reasoner <-- Changed below
-        ja:reasoner [ja:reasonerURL <http://jena.hpl.hp.com/2003/RDFSExptRuleReasoner>] ;
+        #Enable RDFS based reasoner &lt;-- Changed below
+        ja:reasoner [ja:reasonerURL &lt;http://jena.hpl.hp.com/2003/RDFSExptRuleReasoner&gt;] ;
 
-        #Disable Jena Rules based reasoner and its rules file myrules.rules <-- Changed below
-	#ja:reasoner [
-        #    ja:reasonerURL <http://jena.hpl.hp.com/2003/GenericRuleReasoner> ;
-        #    ja:rulesFrom <file:///C:/apache-jena-fuseki-2.4.1/run/databases/myrules.rules> ;			
+        #Disable Jena Rules based reasoner and its rules file myrules.rules &lt;-- Changed below
+        #ja:reasoner [
+        #    ja:reasonerURL &lt;http://jena.hpl.hp.com/2003/GenericRuleReasoner&gt; ;
+        #    ja:rulesFrom &lt;file:///C:/apache-jena-fuseki-2.4.1/run/databases/myrules.rules&gt; ;			
         #] ; 
        ] ;
       .
@@ -223,8 +223,8 @@ However, if we enable the OWL based reasoner, the last SPARQL query resultset is
 <br><br>
 With OWL based reasoner, the first SPARQL query has the same resultset that we got with the rule "ruleKnows" in myrules.rules file. I mean:
 <pre>
-ns:Don_Quijote ns:conoceA ns:Sancho      --> This relationship is declared in data.ttl 
-ns:Sancho      ns:conoceA ns:Don_Quijote --> This relationship was inferred by the OWL based reasoner
+ns:Don_Quijote ns:conoceA ns:Sancho      --&gt; This relationship is declared in data.ttl 
+ns:Sancho      ns:conoceA ns:Don_Quijote --&gt; This relationship was inferred by the OWL based reasoner
 </pre>
 Why the last resultset? Because ns:knows property is a symmetric property and OWL based reasoner infers the second relationship in the resultset without using explit rules.
 <br><br>
@@ -234,16 +234,16 @@ To enable OWL based reasoner, disable the current RDFS based reasoner and enable
 <pre>
         #Lines before the next ones remains untouchable:
 
-        #Enable OWL based reasoner <-- Changed below
-        ja:reasoner [ja:reasonerURL <http://jena.hpl.hp.com/2003/OWLFBRuleReasoner>] ;
+        #Enable OWL based reasoner &lt;-- Changed below
+        ja:reasoner [ja:reasonerURL &lt;http://jena.hpl.hp.com/2003/OWLFBRuleReasoner&gt;] ;
 
-        #Disable RDFS based reasoner <-- Changed below
-        #ja:reasoner [ja:reasonerURL <http://jena.hpl.hp.com/2003/RDFSExptRuleReasoner>] ;
+        #Disable RDFS based reasoner &lt;-- Changed below
+        #ja:reasoner [ja:reasonerURL &lt;http://jena.hpl.hp.com/2003/RDFSExptRuleReasoner&gt;] ;
 
         #Disable Jena Rules based reasoner and its rules file myrules.rules
-	#ja:reasoner [
-        #    ja:reasonerURL <http://jena.hpl.hp.com/2003/GenericRuleReasoner> ;
-        #    ja:rulesFrom <file:///C:/apache-jena-fuseki-2.4.1/run/databases/myrules.rules> ;			
+        #ja:reasoner [
+        #    ja:reasonerURL &lt;http://jena.hpl.hp.com/2003/GenericRuleReasoner&gt; ;
+        #    ja:rulesFrom &lt;file:///C:/apache-jena-fuseki-2.4.1/run/databases/myrules.rules&gt; ;			
         #] ;
        ] ;
       . 
