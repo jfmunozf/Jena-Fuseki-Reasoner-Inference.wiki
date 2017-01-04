@@ -64,7 +64,7 @@ ns:Horse        rdf:type        owl:Class .
 
 <p id="data">data.ttl</p>
 
-<code>
+<pre>
 @prefix ns:   &lt;http://www.example.org/ns#&gt; .
 @prefix rdf:  &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt; .
 @prefix rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
@@ -76,13 +76,13 @@ ns:Don_Quijote	rdf:type	ns:Man .
 ns:Don_Quijote	ns:knows	ns:Sancho .
 ns:Rocinante	rdf:type	ns:Horse .
 ns:Dulcinea	rdf:type	ns:Woman .
-</code>
+</pre>
 
 <p>We will define some reasoner rules in the following file: myrules.rules</p>
 
 <p id="rules">myrules.rules</p>
 
-<code>
+<pre>
 @prefix ns:   &lt;http://www.example.org/ns#&gt; .
 @prefix rdf:  &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt; .
 @prefix rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
@@ -90,7 +90,7 @@ ns:Dulcinea	rdf:type	ns:Woman .
 @prefix xsd:  &lt;http://www.w3.org/2001/XMLSchema#&gt; .
 
 [ruleKnows: (ns:knows rdf:type owl:SymmetricProperty) (?s ns:knows ?o) -> (?o ns:knows ?s)]
-</code>
+</pre>
 
 <p>The rules file above defines a reasoning rules for the property ns:knows that declares:</p>
 
@@ -279,5 +279,5 @@ For a complete inference support in Apache Jena, go to: <a href="https://jena.ap
 
 <p id="citing">Citing this post:
 <br><br>
-Muñoz-Fernández, J. F. (2016, December 30). Configuring Apache Jena Fuseki 2.4.1 inference and reasoning support using SPARQL 1.1: (Jena inference rules, RDFS Entailment Regimes and OWL reasoning). Retrieved January 03, 2017, from http://www.juanfelipe.info/node/182 
+Muñoz-Fernández, J. F. (2016, December 30). Configuring Apache Jena Fuseki 2.4.1 inference and reasoning support using SPARQL 1.1: Jena inference rules, RDFS Entailment Regimes and OWL reasoning. Retrieved January 03, 2017, from http://www.juanfelipe.info/node/182 
 </p>
