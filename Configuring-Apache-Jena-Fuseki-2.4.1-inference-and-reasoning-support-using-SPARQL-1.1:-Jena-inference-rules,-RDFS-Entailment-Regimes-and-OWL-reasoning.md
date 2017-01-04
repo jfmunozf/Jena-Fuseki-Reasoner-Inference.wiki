@@ -96,7 +96,7 @@ ns:Dulcinea     rdf:type    ns:Woman .
 
 <ul>
   <li>IF ns:knows is a symmetric property AND exist a subject (?s) that ns:knows an object (?o), THEN, object (?o) ns:knows subject (?s) too.</li>
-</ull>
+</ul>
 
 <br />
 <p id="#configuration">Apache Jena Fuseki 2.4.1 configuration:</p>
