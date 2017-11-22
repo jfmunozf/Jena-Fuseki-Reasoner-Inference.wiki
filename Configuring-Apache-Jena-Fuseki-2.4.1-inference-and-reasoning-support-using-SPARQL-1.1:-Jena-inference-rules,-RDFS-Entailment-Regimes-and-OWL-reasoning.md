@@ -162,7 +162,7 @@ WHERE {
 }
    </pre>
    </li>
-   <li>The following lines are the resultset of the query above. These lines are the result of the rules based reasoner given myrules.rules file:
+   <li>The following lines are the resultset of the query above. These lines are the result of the rules-based reasoner given myrules.rules file:
    <pre>
 ns:Don_Quijote ns:knows   ns:Sancho      --&gt; This relationship is declared in data.ttl
 ns:Sancho      ns:knows   ns:Don_Quijote --&gt; This relationship was inferred given the rule in myrules.rules file
@@ -187,7 +187,7 @@ WHERE {
           </pre>
        Previuos rules indicates: IF a subject (?s) is ns:Man or ns:Woman, THEN that subject (?s) is a ns:Person.
        </li>
-       <li>or we can enable RDFS based reasoner that is disabled in ElQuijote.ttl file since ns:Persona class is declared as the union (owl:unionOf) of ns:Man and ns:Woman classes, as it is declared in model.ttl file, and this fact is enough to infer on data model (model.ttl) and its instances (data.ttl), that ns:Don_Quijote, ns:Sancho and ns:Dulcinea are persons.
+       <li>or we can enable RDFS-based reasoner that is disabled in ElQuijote.ttl file, since ns:Persona class is declared as the union (owl:unionOf) of ns:Man and ns:Woman classes, as it is declared in model.ttl file, and this fact is enough to infer on data model (model.ttl) and its instances (data.ttl), that ns:Don_Quijote, ns:Sancho and ns:Dulcinea are persons.
      </ul>
    </li>
    <li>
@@ -197,10 +197,10 @@ WHERE {
     <pre>
         #Lines before the next ones remains untouchable:
 
-        #Enable RDFS based reasoner &lt;-- Changed below
+        #Enable RDFS-based reasoner &lt;-- Changed below
         ja:reasoner [ja:reasonerURL &lt;http://jena.hpl.hp.com/2003/RDFSExptRuleReasoner&gt;] ;
 
-        #Disable Jena Rules based reasoner and its rules file myrules.rules &lt;-- Changed below
+        #Disable Jena Rules-based reasoner and its rules file myrules.rules &lt;-- Changed below
         #ja:reasoner [
         #    ja:reasonerURL &lt;http://jena.hpl.hp.com/2003/GenericRuleReasoner&gt; ;
         #    ja:rulesFrom &lt;file:///C:/apache-jena-fuseki-2.4.1/run/databases/myrules.rules&gt; ;			
@@ -208,7 +208,7 @@ WHERE {
        ] ;
       .
     </pre>
-    <p>In this configuration we've enabled RDFS based reasoner (Entailment Regimes) and because of this, the last SPARQL query resultset is:</p>
+    <p>In this configuration we've enabled RDFS-based reasoner (Entailment Regimes) and because of this, the last SPARQL query resultset is:</p>
 <pre>
  ns:Don_Quijote
  ns:Sancho 
@@ -219,28 +219,28 @@ WHERE {
 <br><br>
 This is because a limitation in the the OWL 2 RDF-Based semantics, since classes are treated as individuals that refer to elements of the domain. I suggest a reading of the following document: <a href="https://www.w3.org/TR/sparql11-entailment/#OWLRDFBSEntailments" target="_blank">Entailments under the OWL 2 RDF-Based Semantics.</a>And in this case, ns:Dulcinea isn't realated with any other instance of the domain of the class ns:Person. 
 <br><br>
-However, if we enable the OWL based reasoner, the last SPARQL query resultset is not empty, I mean, we obtain the expected inferred instances: ns:Don_Quijote, ns:Sancho and ns:Dulcinea.
+However, if we enable the OWL-based reasoner, the last SPARQL query resultset is not empty, I mean, we obtain the expected inferred instances: ns:Don_Quijote, ns:Sancho and ns:Dulcinea.
 <br><br>
 With OWL based reasoner, the first SPARQL query has the same resultset that we got with the rule "ruleKnows" in myrules.rules file. I mean:
 <pre>
-ns:Don_Quijote ns:conoceA ns:Sancho      --&gt; This relationship is declared in data.ttl 
-ns:Sancho      ns:conoceA ns:Don_Quijote --&gt; This relationship was inferred by the OWL based reasoner
+ns:Don_Quijote ns:knows ns:Sancho      --&gt; This relationship is declared in data.ttl 
+ns:Sancho      ns:knows ns:Don_Quijote --&gt; This relationship was inferred by the OWL based reasoner
 </pre>
-Why the last resultset? Because ns:knows property is a symmetric property and OWL based reasoner infers the second relationship in the resultset without using explit rules.
+Why the last resultset? Because ns:knows property is a symmetric property and OWL-based reasoner infers the second relationship in the resultset without using explit rules.
 <br><br>
-To enable OWL based reasoner, disable the current RDFS based reasoner and enable the following lines in ElQuijote.ttl file:</p>
+To enable OWL-based reasoner, disable the current RDFS based reasoner and enable the following lines in ElQuijote.ttl file:</p>
 
 <p>ElQuijote.ttl (excerpt)</p>
 <pre>
         #Lines before the next ones remains untouchable:
 
-        #Enable OWL based reasoner &lt;-- Changed below
+        #Enable OWL-based reasoner &lt;-- Changed below
         ja:reasoner [ja:reasonerURL &lt;http://jena.hpl.hp.com/2003/OWLFBRuleReasoner&gt;] ;
 
-        #Disable RDFS based reasoner &lt;-- Changed below
+        #Disable RDFS-based reasoner &lt;-- Changed below
         #ja:reasoner [ja:reasonerURL &lt;http://jena.hpl.hp.com/2003/RDFSExptRuleReasoner&gt;] ;
 
-        #Disable Jena Rules based reasoner and its rules file myrules.rules
+        #Disable Jena Rules-based reasoner and its rules file myrules.rules
         #ja:reasoner [
         #    ja:reasonerURL &lt;http://jena.hpl.hp.com/2003/GenericRuleReasoner&gt; ;
         #    ja:rulesFrom &lt;file:///C:/apache-jena-fuseki-2.4.1/run/databases/myrules.rules&gt; ;			
@@ -254,8 +254,8 @@ To enable OWL based reasoner, disable the current RDFS based reasoner and enable
 <ul>
 <li>We show how to enable inference and reasoning in en Apache Jena Fuseki 2.4.1.</li>
 <li>We show how to do inference with Apache Jena Fuseki using reasoning rules (Jena Rules). These rules can be very complex in expressiveness to infer any fact from the data model and its instances.</li>
-<li>We show how to do inference in Apache Jena Fuseki using RDFS based reasoning (Entailment Regimes). This reasoner is limited by features inherent to OWL 2 RDF-Based semantics and infers some facts from the data model.</li>
-<li>We show you how to do complete inference in Apache Jena Fuseki using OWL based reasoner (without Jena Rules).</li>
+<li>We show how to do inference in Apache Jena Fuseki using RDFS-based reasoning (Entailment Regimes). This reasoner is limited by features inherent to OWL 2 RDF-Based semantics and infers some facts from the data model.</li>
+<li>We show you how to do complete inference in Apache Jena Fuseki using OWL-based reasoner (without Jena Rules).</li>
 <li>According to the Jena documentation, it is possible to use a reasoner and inference rules file with reasoners, however, not all reasoners support inference rules.</li>
 <li>Very poor official documentation on this topic we get, I mean, Apache Jena Fuseki inference/reasoning topic. There is a lot of documentation with Java examples using Apache Jena API, however, to enable inference/reasoning using Apache Jena Fuseki, the documentation is very poor in examples and explanations.</li>
 <li>From what I have searched, reasoners available in Apache Jena Fuseki URIs, are:
