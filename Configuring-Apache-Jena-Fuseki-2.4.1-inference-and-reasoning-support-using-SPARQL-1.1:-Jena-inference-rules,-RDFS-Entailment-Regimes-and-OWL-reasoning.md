@@ -137,13 +137,13 @@ ns:Dulcinea     rdf:type    ns:Woman .
         #Reference to data.ttl file
         ja:content [ja:externalContent &lt;file:///C:/apache-jena-fuseki-2.4.1/run/databases/data.ttl&gt; ] ;
 
-        #Disable OWL based reasoner
+        #Disable OWL-based reasoner
         #ja:reasoner [ja:reasonerURL &lt;http://jena.hpl.hp.com/2003/OWLFBRuleReasoner&gt;] ;
 
-        #Disable RDFS based reasoner
+        #Disable RDFS-based reasoner
         #ja:reasoner [ja:reasonerURL &lt;http://jena.hpl.hp.com/2003/RDFSExptRuleReasoner&gt;] ;
 
-        #Enable Jena Rules based reasoner and we point the location of myrules.rules file
+        #Enable Jena Rules-based reasoner and we point the location of myrules.rules file
         ja:reasoner [
             ja:reasonerURL &lt;http://jena.hpl.hp.com/2003/GenericRuleReasoner&gt; ;
             ja:rulesFrom &lt;file:///C:/apache-jena-fuseki-2.4.1/run/databases/myrules.rules&gt; ;			
