@@ -41,7 +41,7 @@
 
 <p id="ontology">Ontology files:</p>
 
-<p>We have the ontology files below. We will use these files infer new knowledge using SPARQL 1.1 querys through reasoners. We will use two files: one for the data model (model.ttl) and another for the instances of the data model (data.ttl):</p>
+<p>We have the ontology files below. We will use these files to infer new knowledge using SPARQL 1.1 querys through reasoners. We will use two files: one for the data model (model.ttl) and another for the instances of the data model (data.ttl):</p>
 
 <p id="model">model.ttl</p>
 <pre>
