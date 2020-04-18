@@ -16,10 +16,11 @@
       <li><a href="#rules">myrules.rules</a></li>
     </ul>
   </li>
-  <li><a href="#configuration">Apache Jena Fuseki 2.4.1 configuration</a></li>
-    <ul>
-     <li><a href="#quijote">ElQuijote.ttl</a></li>
-    </ul>
+  <li><a href="#configuration">Apache Jena Fuseki 2.4.1 configuration</a>
+		<ul>
+			<li><a href="#quijote">ElQuijote.ttl</a></li>
+		</ul>
+	</li>
   <li><a href="#files">Files</a></li>
   <li><a href="#citing">Citing this post</a></li>
 </ul>
@@ -30,7 +31,7 @@
 <ul>
   <li>[1] <a href="https://www.w3.org/TR/sparql11-entailment/" target="_blank">SPARQL 1.1 Entailment Regimes</a></li>
   <li>[2] <a href="https://jena.apache.org/documentation/assembler/assembler-howto.html" target="_blank">Jena Assembler howto</a></li>
-  <li>[3] <a href="https://www.w3.org/2007/OWL/wiki/Primer" targer="_blank">PRIMER. OWL 2 Web Ontology Language</a></li>
+  <li>[3] <a href="https://www.w3.org/2007/OWL/wiki/Primer" target="_blank">PRIMER. OWL 2 Web Ontology Language</a></li>
   <li>[4] <a href="https://jena.apache.org/documentation/fuseki2/fuseki-configuration.html" target="_blank">Fuseki: Configuring Fuseki</a></li>
   <li>[5] <a href="http://tutorial-academy.com/jena-reasoning-with-rules/" target="_blank">Jena reasoning with rules</a></li>
   <li>[6] <a href="http://nacho.larrateguy.com.ar/2007/11/27/configurar-joseki-para-inferencia-en-un-modelo-owl-reglas/" target="_blank">Configurar Joseki para inferencia en un modelo OWL + Reglas</a></li>
@@ -226,9 +227,9 @@ With OWL based reasoner, the first SPARQL query has the same resultset that we g
 ns:Don_Quijote ns:knows ns:Sancho      --&gt; This relationship is declared in data.ttl 
 ns:Sancho      ns:knows ns:Don_Quijote --&gt; This relationship was inferred by the OWL based reasoner
 </pre>
-Why the last resultset? Because ns:knows property is a symmetric property and OWL-based reasoner infers the second relationship in the resultset without using explit rules.
+<p>Why the last resultset? Because ns:knows property is a symmetric property and OWL-based reasoner infers the second relationship in the resultset without using explit rules.</p>
 <br><br>
-To enable OWL-based reasoner, disable the current RDFS based reasoner and enable the following lines in ElQuijote.ttl file:</p>
+<p>To enable OWL-based reasoner, disable the current RDFS based reasoner and enable the following lines in ElQuijote.ttl file:</p>
 
 <p>ElQuijote.ttl (excerpt)</p>
 <pre>
@@ -270,7 +271,7 @@ To enable OWL-based reasoner, disable the current RDFS based reasoner and enable
 <li>http://jena.hpl.hp.com/2003/DAMLMicroReasonerFactory</li>
 <li>http://jena.hpl.hp.com/2003/OWLFBRuleReasoner</li>
  </ul>
-For a complete inference support in Apache Jena, go to: <a href="https://jena.apache.org/documentation/inference/" target="_blank">Reasoners and rule engines: Jena inference support.</a> This document describe reasoners capabilities and limitations. This documen also describes Jena Rules.</a> 
+<p>For a complete inference support in Apache Jena, go to: <a href="https://jena.apache.org/documentation/inference/" target="_blank">Reasoners and rule engines: Jena inference support.</a> This document describe reasoners capabilities and limitations. This document also describes Jena Rules.</p>
 </li>
 </ul>
 <p id="files">Files</p>
