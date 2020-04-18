@@ -44,7 +44,8 @@
 <p>We have the ontology files below. We will use these files to infer new knowledge using SPARQL 1.1 querys through reasoners. We will use two files: one for the data model (model.ttl) and another for the instances of the data model (data.ttl):</p>
 
 <p id="model">model.ttl</p>
-`@prefix ns:   &lt;http://www.example.org/ns#&gt; .
+<pre>
+@prefix ns:   &lt;http://www.example.org/ns#&gt; .
 @prefix rdf:  &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt; .
 @prefix rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
 @prefix owl:  &lt;http://www.w3.org/2002/07/owl#&gt; .
@@ -58,8 +59,7 @@ ns:knows        rdf:type        owl:SymmetricProperty .
 ns:knows        rdfs:domain     ns:Person .
 ns:knows        rdfs:range      ns:Person .
 ns:Horse        rdf:type        owl:Class .
-`
-
+</pre>
 
 <p id="data">data.ttl</p>
 
@@ -160,7 +160,6 @@ SELECT *
 WHERE {
   ?s ns:knows ?o .
 }
-
 </pre>
    </li>
    <li>The following lines are the resultset of the query above. These lines are the result of the rules-based reasoner given myrules.rules file:
@@ -182,10 +181,10 @@ WHERE {
    <p>To that the previous query returns the expected instances: ns:Don_Quijote, ns:Sancho and ns:Dulcinea, it is required one of the following options:</p>
      <ul>
        <li>Add the lines below to myrules.rules file:
-          <pre>
+<pre>
 [isPerson1: (?s rdf:type ns:Man) -&gt; (?s rdf:type ns:Person)]
 [isPerson2: (?s rdf:type ns:Woman) -&gt; (?s rdf:type ns:Person)]
-          </pre>
+</pre>
        Previuos rules indicates: IF a subject (?s) is ns:Man or ns:Woman, THEN that subject (?s) is a ns:Person.
        </li>
        <li>or we can enable RDFS-based reasoner that is disabled in ElQuijote.ttl file, since ns:Persona class is declared as the union (owl:unionOf) of ns:Man and ns:Woman classes, as it is declared in model.ttl file, and this fact is enough to infer on data model (model.ttl) and its instances (data.ttl), that ns:Don_Quijote, ns:Sancho and ns:Dulcinea are persons.
@@ -195,7 +194,7 @@ WHERE {
     In the following lines from ElQuijote.ttl file (excerpt) we've disabled Jena Rules based reasoner and enabled RDFS based reasoner:
 
     <p>ElQuijote.ttl (excerpt)</p>
-    <pre>
+<pre>
         #Lines before the next ones remains untouchable:
 
         #Enable RDFS-based reasoner &lt;-- Changed below
@@ -208,7 +207,7 @@ WHERE {
         #] ; 
        ] ;
       .
-    </pre>
+</pre>
     <p>In this configuration we've enabled RDFS-based reasoner (Entailment Regimes) and because of this, the last SPARQL query resultset is:</p>
 <pre>
  ns:Don_Quijote
