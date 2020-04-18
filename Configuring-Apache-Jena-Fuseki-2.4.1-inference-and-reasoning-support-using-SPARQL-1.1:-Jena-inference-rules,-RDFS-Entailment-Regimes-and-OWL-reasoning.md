@@ -188,7 +188,7 @@ WHERE {
 </pre>
        Previuos rules indicates: IF a subject (?s) is ns:Man or ns:Woman, THEN that subject (?s) is a ns:Person.
        </li>
-       <li>or we can enable RDFS-based reasoner that is disabled in ElQuijote.ttl file, since ns:Persona class is declared as the union (owl:unionOf) of ns:Man and ns:Woman classes, as it is declared in model.ttl file, and this fact is enough to infer on data model (model.ttl) and its instances (data.ttl), that ns:Don_Quijote, ns:Sancho and ns:Dulcinea are persons.
+       <li>or we can enable RDFS-based reasoner that is disabled in ElQuijote.ttl file, since ns:Persona class is declared as the union (owl:unionOf) of ns:Man and ns:Woman classes, as it is declared in model.ttl file, and this fact is enough to infer on data model (model.ttl) and its instances (data.ttl), that ns:Don_Quijote, ns:Sancho and ns:Dulcinea are persons.</li>
      </ul>
    </li>
    <li>
