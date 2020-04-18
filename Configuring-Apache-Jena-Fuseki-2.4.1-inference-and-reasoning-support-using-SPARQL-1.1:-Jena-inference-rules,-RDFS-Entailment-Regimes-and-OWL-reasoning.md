@@ -193,6 +193,7 @@ WHERE {
    </li>
    <li>
     In the following lines from ElQuijote.ttl file (excerpt) we've disabled Jena Rules based reasoner and enabled RDFS based reasoner:
+	</li>
 
     <p>ElQuijote.ttl (excerpt)</p>
 <pre>
@@ -209,7 +210,7 @@ WHERE {
        ] ;
       .
 </pre>
-    <p>In this configuration we've enabled RDFS-based reasoner (Entailment Regimes) and because of this, the last SPARQL query resultset is:</p>
+<p>In this configuration we've enabled RDFS-based reasoner (Entailment Regimes) and because of this, the last SPARQL query resultset is:</p>
 <pre>
  ns:Don_Quijote
  ns:Sancho 
