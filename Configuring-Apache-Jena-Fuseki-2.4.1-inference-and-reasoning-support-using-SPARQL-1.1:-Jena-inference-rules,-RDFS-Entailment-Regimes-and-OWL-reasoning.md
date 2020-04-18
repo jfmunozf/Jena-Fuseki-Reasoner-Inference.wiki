@@ -169,7 +169,7 @@ ns:Don_Quijote ns:knows   ns:Sancho      --&gt; This relationship is declared in
 ns:Sancho      ns:knows   ns:Don_Quijote --&gt; This relationship was inferred given the rule in myrules.rules file
 </pre>
    </li>
-   <li>The following query should return all persons defined in data.ttl (Don_Quijote, Sancho and Dulcinea), however, returns nothing:
+   <li>The following query should return all persons defined in data.ttl (Don_Quijote, Sancho and Dulcinea), however, returns nothing:</li>
 <pre>
 PREFIX ns: &lt;http://www.example.org/ns#&gt;
 PREFIX rdf: &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;
