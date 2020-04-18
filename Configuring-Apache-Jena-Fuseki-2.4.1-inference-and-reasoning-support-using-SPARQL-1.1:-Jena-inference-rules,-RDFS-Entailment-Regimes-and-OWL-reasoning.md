@@ -106,7 +106,8 @@ ns:Dulcinea     rdf:type    ns:Woman .
   <li>Copy the ontology and rule files (model.ttl, data.ttl, myrules.rules) to C:\apache-jena-fuseki-2.4.1\run\databases\</li>
   <li>Create a new file called "ElQuijote.ttl" (or whatever you like) in the location C:\apache-jena-fuseki-2.4.1\run\configuration\ with the following lines:
       <p id="quijote">ElQuijote.ttl</p>
-      <pre>
+
+<pre>
 @prefix :      &lt;http://base/#&gt; .
 @prefix tdb:   &lt;http://jena.hpl.hp.com/2008/tdb#&gt; .
 @prefix rdf:   &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt; .
@@ -150,26 +151,27 @@ ns:Dulcinea     rdf:type    ns:Woman .
         ] ; 
       ] ;
      .
-      </pre>
+</pre>
    </li>
    <li>Start Apache Jena Fuseki server and execute the following SPARQL querys on "ElQuijote" dataset:
-   <pre>
+<pre>
 PREFIX ns: &lt;http://www.example.org/ns#&gt;
 
 SELECT *
 WHERE {
   ?s ns:knows ?o .
 }
-   </pre>
+
+</pre>
    </li>
    <li>The following lines are the resultset of the query above. These lines are the result of the rules-based reasoner given myrules.rules file:
-   <pre>
+<pre>
 ns:Don_Quijote ns:knows   ns:Sancho      --&gt; This relationship is declared in data.ttl
 ns:Sancho      ns:knows   ns:Don_Quijote --&gt; This relationship was inferred given the rule in myrules.rules file
-   </pre>
+</pre>
    </li>
    <li>The following query should return all persons defined in data.ttl (Don_Quijote, Sancho and Dulcinea), however, returns nothing:
-   <pre>
+<pre>
 PREFIX ns: &lt;http://www.example.org/ns#&gt;
 PREFIX rdf: &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;
 
@@ -177,7 +179,7 @@ SELECT *
 WHERE {
   ?s rdf:type ns:Person .
 }
-   </pre>
+</pre>
    <p>To that the previous query returns the expected instances: ns:Don_Quijote, ns:Sancho and ns:Dulcinea, it is required one of the following options:</p>
      <ul>
        <li>Add the lines below to myrules.rules file:
