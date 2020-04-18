@@ -194,21 +194,20 @@ WHERE {
    <li>
     In the following lines from ElQuijote.ttl file (excerpt) we've disabled Jena Rules based reasoner and enabled RDFS based reasoner:
 	</li>
-
-    <p>ElQuijote.ttl (excerpt)</p>
 <pre>
-        #Lines before the next ones remains untouchable:
+	#ElQuijote.ttl (excerpt)
+	#Lines before the next ones remains untouchable:
 
-        #Enable RDFS-based reasoner &lt;-- Changed below
-        ja:reasoner [ja:reasonerURL &lt;http://jena.hpl.hp.com/2003/RDFSExptRuleReasoner&gt;] ;
+	#Enable RDFS-based reasoner &lt;-- Changed below
+	ja:reasoner [ja:reasonerURL &lt;http://jena.hpl.hp.com/2003/RDFSExptRuleReasoner&gt;] ;
 
-        #Disable Jena Rules-based reasoner and its rules file myrules.rules &lt;-- Changed below
-        #ja:reasoner [
-        #    ja:reasonerURL &lt;http://jena.hpl.hp.com/2003/GenericRuleReasoner&gt; ;
-        #    ja:rulesFrom &lt;file:///C:/apache-jena-fuseki-2.4.1/run/databases/myrules.rules&gt; ;			
-        #] ; 
-       ] ;
-      .
+	#Disable Jena Rules-based reasoner and its rules file myrules.rules &lt;-- Changed below
+	#ja:reasoner [
+	#    ja:reasonerURL &lt;http://jena.hpl.hp.com/2003/GenericRuleReasoner&gt; ;
+	#    ja:rulesFrom &lt;file:///C:/apache-jena-fuseki-2.4.1/run/databases/myrules.rules&gt; ;			
+	#] ; 
+   ] ;
+  .
 </pre>
 <p>In this configuration we've enabled RDFS-based reasoner (Entailment Regimes) and because of this, the last SPARQL query resultset is:</p>
 <pre>
@@ -234,21 +233,21 @@ ns:Sancho      ns:knows ns:Don_Quijote --&gt; This relationship was inferred by 
 
 <p>ElQuijote.ttl (excerpt)</p>
 <pre>
-        #Lines before the next ones remains untouchable:
+	#Lines before the next ones remains untouchable:
 
-        #Enable OWL-based reasoner &lt;-- Changed below
-        ja:reasoner [ja:reasonerURL &lt;http://jena.hpl.hp.com/2003/OWLFBRuleReasoner&gt;] ;
+	#Enable OWL-based reasoner &lt;-- Changed below
+	ja:reasoner [ja:reasonerURL &lt;http://jena.hpl.hp.com/2003/OWLFBRuleReasoner&gt;] ;
 
-        #Disable RDFS-based reasoner &lt;-- Changed below
-        #ja:reasoner [ja:reasonerURL &lt;http://jena.hpl.hp.com/2003/RDFSExptRuleReasoner&gt;] ;
+	#Disable RDFS-based reasoner &lt;-- Changed below
+	#ja:reasoner [ja:reasonerURL &lt;http://jena.hpl.hp.com/2003/RDFSExptRuleReasoner&gt;] ;
 
-        #Disable Jena Rules-based reasoner and its rules file myrules.rules
-        #ja:reasoner [
-        #    ja:reasonerURL &lt;http://jena.hpl.hp.com/2003/GenericRuleReasoner&gt; ;
-        #    ja:rulesFrom &lt;file:///C:/apache-jena-fuseki-2.4.1/run/databases/myrules.rules&gt; ;			
-        #] ;
-       ] ;
-      . 
+	#Disable Jena Rules-based reasoner and its rules file myrules.rules
+	#ja:reasoner [
+	#    ja:reasonerURL &lt;http://jena.hpl.hp.com/2003/GenericRuleReasoner&gt; ;
+	#    ja:rulesFrom &lt;file:///C:/apache-jena-fuseki-2.4.1/run/databases/myrules.rules&gt; ;			
+	#] ;
+   ] ;
+  . 
 </pre>
    </li>
 </ol>
