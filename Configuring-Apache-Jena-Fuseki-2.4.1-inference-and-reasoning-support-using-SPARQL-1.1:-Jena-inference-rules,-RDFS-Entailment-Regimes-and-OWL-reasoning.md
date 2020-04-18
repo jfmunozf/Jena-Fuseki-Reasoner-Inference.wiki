@@ -44,8 +44,7 @@
 <p>We have the ontology files below. We will use these files to infer new knowledge using SPARQL 1.1 querys through reasoners. We will use two files: one for the data model (model.ttl) and another for the instances of the data model (data.ttl):</p>
 
 <p id="model">model.ttl</p>
-<pre>
-@prefix ns:   &lt;http://www.example.org/ns#&gt; .
+`@prefix ns:   &lt;http://www.example.org/ns#&gt; .
 @prefix rdf:  &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt; .
 @prefix rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
 @prefix owl:  &lt;http://www.w3.org/2002/07/owl#&gt; .
@@ -59,7 +58,7 @@ ns:knows        rdf:type        owl:SymmetricProperty .
 ns:knows        rdfs:domain     ns:Person .
 ns:knows        rdfs:range      ns:Person .
 ns:Horse        rdf:type        owl:Class .
-</pre>
+`
 
 
 <p id="data">data.ttl</p>
