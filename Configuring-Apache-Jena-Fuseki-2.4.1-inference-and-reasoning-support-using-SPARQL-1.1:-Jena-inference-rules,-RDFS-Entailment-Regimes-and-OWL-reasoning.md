@@ -126,7 +126,7 @@ ns:Dulcinea     rdf:type    ns:Woman .
         fuseki:serviceUpdate              "update" ;
         fuseki:serviceUpload              "upload" .
 
-:dataset         rdf:type ja:RDFDataset ;
+:dataset	rdf:type 	ja:RDFDataset ;
     rdfs:label "ElQuijote" ;
     ja:defaultGraph
       [ rdfs:label "ElQuijote" ;
@@ -159,7 +159,7 @@ PREFIX ns: &lt;http://www.example.org/ns#&gt;
 
 SELECT *
 WHERE {
-  ?s ns:knows ?o .
+	?s ns:knows ?o .
 }
 </pre>
    </li>
@@ -176,7 +176,7 @@ PREFIX rdf: &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;
 
 SELECT *
 WHERE {
-  ?s rdf:type ns:Person .
+	?s rdf:type ns:Person .
 }
 </pre>
    <p>To that the previous query returns the expected instances: ns:Don_Quijote, ns:Sancho and ns:Dulcinea, it is required one of the following options:</p>
@@ -217,7 +217,7 @@ WHERE {
 </pre>
 <p>And what happend with ns:Dulcinea? Why ns:Dulcinea does not included in the resultset?</p>
 
-<p>Notice how ns:Don_Quijote and ns:Sancho are related through ns:knows symmetric property in data.ttl file. Notice how ns:knows property has a ns:Person class as a domain and range. If the domain of the ns:knows property is omitted (i.e, deleted), last SPARQL query obtains an empty resultset. 
+<p>Notice how ns:Don_Quijote and ns:Sancho are related through ns:knows symmetric property in data.ttl file. Notice how ns:knows property has a ns:Person class as a domain and range. If the domain of the ns:knows property is omitted (i.e, deleted), last SPARQL query obtains an empty resultset. </p>
 <br><br>
 This is because a limitation in the the OWL 2 RDF-Based semantics, since classes are treated as individuals that refer to elements of the domain. I suggest a reading of the following document: <a href="https://www.w3.org/TR/sparql11-entailment/#OWLRDFBSEntailments" target="_blank">Entailments under the OWL 2 RDF-Based Semantics.</a>And in this case, ns:Dulcinea isn't realated with any other instance of the domain of the class ns:Person. 
 <br><br>
