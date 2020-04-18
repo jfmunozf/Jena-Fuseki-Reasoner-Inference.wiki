@@ -280,4 +280,4 @@ Juan Felipe Muñoz Fernández
 
 CHANGELOG:
 
-* 17-04-2020: Post migrated to markwdown. HTML was awful for ths post.
+* 17-04-2020: Post migrated to markwdown. HTML was awful for this post.
