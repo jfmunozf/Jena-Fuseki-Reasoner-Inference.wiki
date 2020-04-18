@@ -213,7 +213,7 @@ ns:Don_Quijote ns:knows ns:Sancho      --> This relationship is declared in data
 ns:Sancho      ns:knows ns:Don_Quijote --> This relationship was inferred by the OWL based reasoner
 ```
 
-Why the last resultset? Because `ns:knows property` is a symmetric property and OWL-based reasoner infers the second relationship in the resultset without using explit rules.
+Why the last resultset? Because `ns:knows` property is a symmetric property and OWL-based reasoner infers the second relationship in the resultset without using explit rules.
 
 To enable OWL-based reasoner, disable the current RDFS based reasoner and enable the following lines in `ElQuijote.ttl` file:
 
@@ -270,7 +270,7 @@ All files used in this document can be download from: <a href="https://github.co
 
 **Citing this post**
 
-Muñoz-Fernández, J. F. (2016, December 30). Configuring Apache Jena Fuseki 2.4.1 inference and reasoning support using SPARQL 1.1: Jena inference rules, RDFS Entailment Regimes and OWL reasoning. Retrieved <Month> <Day>,<Year>, from https://github.com/jfmunozf/Jena-Fuseki-Reasoner-Inference/wiki/Configuring-Apache-Jena-Fuseki-2.4.1-inference-and-reasoning-support-using-SPARQL-1.1:-Jena-inference-rules,-RDFS-Entailment-Regimes-and-OWL-reasoning 
+Muñoz-Fernández, J. F. (2016, December 30). Configuring Apache Jena Fuseki 2.4.1 inference and reasoning support using SPARQL 1.1: Jena inference rules, RDFS Entailment Regimes and OWL reasoning. Retrieved `<Month>` `<Day>`, `<Year>`, from https://github.com/jfmunozf/Jena-Fuseki-Reasoner-Inference/wiki/Configuring-Apache-Jena-Fuseki-2.4.1-inference-and-reasoning-support-using-SPARQL-1.1:-Jena-inference-rules,-RDFS-Entailment-Regimes-and-OWL-reasoning 
 
 Thank you!
 
